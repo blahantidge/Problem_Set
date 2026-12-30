@@ -5,3 +5,29 @@ table.calendar {
 table.calendar td {
 	width: 12.5%;
 }
+
+@media (max-width: 767px) {
+	table.calendar,
+	table.calendar tbody {
+		display: block;
+		width: 100%;
+	}
+
+	table.calendar tr {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	table.calendar td {
+		display: block;
+		box-sizing: border-box;
+		flex: 0 0 25%;
+		width: 25%;
+		min-width: 0;
+		padding: 8px 4px;
+	}
+
+	table.calendar td:empty {
+		display: none;
+	}
+}
