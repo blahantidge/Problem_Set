@@ -1,6 +1,7 @@
 table.hand {
 	border: none;
-    width: 20%;
+    width: fit-content;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
@@ -12,12 +13,14 @@ table.hand tr {
 table.hand td {
 	border: none;
 	width: 125px;
+	white-space: nowrap;
 }
 
 table.auction {
 	border: none;
 	text-align: center;
-    width: 60%;
+    width: fit-content;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
@@ -39,7 +42,8 @@ table.auction td {
 
 table.deal {
 	border: none;
-    width: 60%;
+    width: fit-content;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
@@ -51,4 +55,5 @@ table.deal tr {
 table.deal td {
 	border: none;
 	width: 125px;
+	white-space: nowrap;
 }
