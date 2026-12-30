@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { calendarSidebar } from './en.mts'
 
 // https://vitepress.dev/reference/site-config
 export const zh = defineConfig({
@@ -22,56 +23,14 @@ export const zh = defineConfig({
       '/zh/learning': [
         {
           text: '日期',
-          items: [
-            {
-              text: '2024',
-              collapsed: true,
-              items: [
-                { text: '8月', link: '/zh/learning/calendar/2024/08' },
-                { text: '9月', link: '/zh/learning/calendar/2024/09' },
-                { text: '10月', link: '/zh/learning/calendar/2024/10' },
-                { text: '11月', link: '/zh/learning/calendar/2024/11' },
-                { text: '12月', link: '/zh/learning/calendar/2024/12' }
-              ]
-            },
-            {
-              text: '2025',
-              collapsed: true,
-              items: [
-                { text: '1月', link: '/zh/learning/calendar/2025/01' },
-                { text: '2月', link: '/zh/learning/calendar/2025/02' },
-                { text: '3月', link: '/zh/learning/calendar/2025/03' },
-              ]
-            }
-          ]
+          items: calendarSidebar('zh', 'learning')
         }
       ],
 
       '/zh/practice': [
         {
           text: '日期',
-          items: [
-            {
-              text: '2024',
-              collapsed: true,
-              items: [
-                { text: '8月', link: '/zh/practice/calendar/2024/08' },
-                { text: '9月', link: '/zh/practice/calendar/2024/09' },
-                { text: '10月', link: '/zh/practice/calendar/2024/10' },
-                { text: '11月', link: '/zh/practice/calendar/2024/11' },
-                { text: '12月', link: '/zh/practice/calendar/2024/12' }
-              ]
-            },
-            {
-              text: '2025',
-              collapsed: true,
-              items: [
-                { text: '1月', link: '/zh/practice/calendar/2025/01' },
-                { text: '2月', link: '/zh/practice/calendar/2025/02' },
-                { text: '3月', link: '/zh/practice/calendar/2025/03' }
-              ]
-            }
-          ]
+          items: calendarSidebar('zh', 'practice')
         }
       ]
     },

@@ -1,4 +1,27 @@
 import { defineConfig } from 'vitepress'
+import { readdirSync } from 'node:fs'
+
+export function calendarSidebar(language: 'en' | 'zh', mode: 'learning' | 'practice') {
+  const root = new URL(`../../en/${mode}/calendar/`, import.meta.url)
+  const monthName = new Intl.DateTimeFormat(language, { month: 'long' })
+  return readdirSync(root)
+    .filter(year => /^\d{4}$/.test(year))
+    .sort()
+    .map(year => ({
+      text: year,
+      collapsed: true,
+      items: readdirSync(new URL(`${year}/`, root))
+        .filter(file => /^(0[1-9]|1[0-2])\.md$/.test(file))
+        .sort()
+        .map(file => {
+          const month = file.slice(0, 2)
+          return {
+            text: language === 'zh' ? `${Number(month)}月` : monthName.format(new Date(Number(year), Number(month) - 1, 1)),
+            link: `/${language}/${mode}/calendar/${year}/${month}`
+          }
+        })
+    }))
+}
 
 // https://vitepress.dev/reference/site-config
 export const en = defineConfig({
@@ -22,56 +45,14 @@ export const en = defineConfig({
       '/en/learning': [
         {
           text: 'Learning Mode',
-          items: [
-            {
-              text: '2024',
-              collapsed: true,
-              items: [
-                { text: 'August', link: '/en/learning/calendar/2024/08' },
-                { text: 'September', link: '/en/learning/calendar/2024/09' },
-                { text: 'October', link: '/en/learning/calendar/2024/10' },
-                { text: 'November', link: '/en/learning/calendar/2024/11' },
-                { text: 'December', link: '/en/learning/calendar/2024/12' }
-              ]
-            },
-            {
-              text: '2025',
-              collapsed: true,
-              items: [
-                { text: 'January', link: '/en/learning/calendar/2025/01' },
-                { text: 'February', link: '/en/learning/calendar/2025/02' },
-                { text: 'March', link: '/en/learning/calendar/2025/03' }
-              ]
-            }
-          ]
+          items: calendarSidebar('en', 'learning')
         }
       ],
 
       '/en/practice': [
         {
           text: 'Practice Mode',
-          items: [
-            {
-              text: '2024',
-              collapsed: true,
-              items: [
-                { text: 'August', link: '/en/practice/calendar/2024/08' },
-                { text: 'September', link: '/en/practice/calendar/2024/09' },
-                { text: 'October', link: '/en/practice/calendar/2024/10' },
-                { text: 'November', link: '/en/practice/calendar/2024/11' },
-                { text: 'December', link: '/en/practice/calendar/2024/12' }
-              ]
-            },
-            {
-              text: '2025',
-              collapsed: true,
-              items: [
-                { text: 'January', link: '/en/practice/calendar/2025/01' },
-                { text: 'February', link: '/en/practice/calendar/2025/02' },
-                { text: 'March', link: '/en/practice/calendar/2025/03' }
-              ]
-            }
-          ]
+          items: calendarSidebar('en', 'practice')
         }
       ]
     },
